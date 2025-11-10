@@ -1,0 +1,20 @@
+version: '3.9'
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nginx_proxy_full
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./data/nginx/conf.d:/etc/nginx/conf.d
+      - ./data/ssl:/etc/ssl/private
+      - ./html:/usr/share/nginx/html
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    driver: bridge
